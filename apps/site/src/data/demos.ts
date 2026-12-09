@@ -3,9 +3,9 @@
  * always agree with each other (and with what is actually deployed).
  */
 
-// TODO(phase-6): confirm the GitHub username and fill `repoBaseUrl`, then
-// set each `deployUrl` once the Vercel projects exist.
-export const repoBaseUrl = "https://github.com/rubendelgado/northstar";
+// Deploy URLs land here once the Vercel projects exist (phase 6);
+// `repoBaseUrl` is already final.
+export const repoBaseUrl = "https://github.com/RubenDelgadoPareja/northstar";
 
 export interface DemoApp {
   id: "react" | "angular" | "next";
