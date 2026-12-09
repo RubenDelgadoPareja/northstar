@@ -13,6 +13,7 @@ the comparison stays framework-vs-framework.
 
 | Method | Path                | Auth   | Description                                                            |
 | ------ | ------------------- | ------ | ---------------------------------------------------------------------- |
+| GET    | `/health`           | –      | Public readiness probe                                                 |
 | POST   | `/auth/login`       | –      | Returns `{ token, user }`                                              |
 | GET    | `/auth/me`          | Bearer | Current user                                                           |
 | GET    | `/metrics/overview` | Bearer | KPIs, 12-month series, status breakdown                                |

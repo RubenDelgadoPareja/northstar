@@ -36,6 +36,15 @@ function authed(token: string): { authorization: string } {
   return { authorization: `Bearer ${token}` };
 }
 
+describe("health", () => {
+  it("exposes a public readiness endpoint", async () => {
+    const res = await app.request("/health");
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { ok: boolean };
+    expect(body.ok).toBe(true);
+  });
+});
+
 describe("auth", () => {
   it("rejects protected routes without a token", async () => {
     const res = await app.request("/customers");

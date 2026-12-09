@@ -31,6 +31,8 @@ export function createApp(db = createDb()): Hono<AppEnv> {
     }),
   );
 
+  app.get("/health", (c) => c.json({ ok: true }));
+
   app.route("/auth", authRoutes);
   app.route("/customers", customerRoutes(db));
   app.route("/metrics", metricsRoutes(db));
