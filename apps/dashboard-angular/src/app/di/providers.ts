@@ -21,12 +21,12 @@ import { UpdateCustomerUseCase } from '../domain/usecases/update-customer.usecas
 import { getToken } from '../presentation/auth/token-store';
 import { AUTH_REPOSITORY, CUSTOMERS_REPOSITORY, METRICS_REPOSITORY } from './tokens';
 
-/** Resolved at deploy time (phase 6 will pin the production API origin). */
+/** Resolved at deploy time (phase 6): the production API origin on Vercel. */
 function resolveApiUrl(): string {
   if (typeof location !== 'undefined' && location.hostname === 'localhost') {
     return 'http://localhost:8787';
   }
-  return 'https://northstar-api.vercel.app';
+  return 'https://northstar-api-ruben051199-8386s-projects.vercel.app';
 }
 
 /**
