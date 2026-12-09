@@ -21,7 +21,7 @@ jobs:
       - name: Install Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
 
       - name: Install dependencies
@@ -40,7 +40,7 @@ jobs:
         run: pnpm build
 
   e2e:
-    name: e2e (playwright + axe)
+    name: e2e react (playwright + axe)
     runs-on: ubuntu-latest
     needs: verify
     steps:
@@ -55,7 +55,7 @@ jobs:
       - name: Install Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
 
       - name: Install dependencies
@@ -69,3 +69,34 @@ jobs:
 
       - name: Run E2E against the real API
         run: pnpm --filter @northstar/dashboard-react test:e2e
+
+  e2e-angular:
+    name: e2e angular (playwright + axe)
+    runs-on: ubuntu-latest
+    needs: verify
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.0
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build API and app
+        run: pnpm --filter @northstar/api build && pnpm --filter @northstar/dashboard-angular build
+
+      - name: Install Playwright browser
+        run: pnpm --filter @northstar/dashboard-angular exec playwright install --with-deps chromium
+
+      - name: Run E2E against the real API
+        run: pnpm --filter @northstar/dashboard-angular test:e2e

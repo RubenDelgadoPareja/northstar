@@ -1,0 +1,53 @@
+{
+  "name": "@northstar/dashboard-angular",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test --watch=false",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "lint": "eslint .",
+    "preview": "http-server dist/dashboard-angular/browser -p 4173 --silent --proxy http://localhost:4173?"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@northstar/api-client": "workspace:*",
+    "@northstar/design-tokens": "workspace:*",
+    "chart.js": "^4.4.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular-eslint/eslint-plugin": "^22.0.0",
+    "@angular-eslint/eslint-plugin-template": "^22.0.0",
+    "@angular-eslint/template-parser": "^22.0.0",
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@axe-core/playwright": "^4.10.0",
+    "@eslint/js": "^10.0.0",
+    "@northstar/eslint-config": "workspace:*",
+    "@northstar/test-utils": "workspace:*",
+    "@playwright/test": "^1.50.0",
+    "@tailwindcss/postcss": "^4.0.0",
+    "eslint": "^10.0.0",
+    "http-server": "^14.1.1",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.8.1",
+    "tailwindcss": "^4.0.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.0.0"
+  }
+}

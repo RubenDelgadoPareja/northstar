@@ -13,6 +13,9 @@ export const base = [
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   {
+    // TS-only rules: without this `files` guard they also apply to non-TS
+    // files (e.g. Angular templates parsed by other parsers).
+    files: ["**/*.{ts,tsx,mts,cts}"],
     rules: {
       "@typescript-eslint/consistent-type-imports": ["error", { fixStyle: "inline-type-imports" }],
       "@typescript-eslint/no-unused-vars": [
