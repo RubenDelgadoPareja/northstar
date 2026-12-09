@@ -15,21 +15,25 @@ down in the [writeups](#roadmap) rather than left to vibes.
 | Phase | Scope                                                            | State   |
 | ----- | ---------------------------------------------------------------- | ------- |
 | 1     | Monorepo, shared zod contract, Hono API + JWT, design tokens, CI | ✅ done |
-| 2     | React 19 SPA (Vite + Router + TanStack Query)                    | ⏳      |
-| 3     | Angular 22 SPA (signals, zoneless, Signal Forms)                 | ⏳      |
-| 4     | Next.js 16 (App Router, RSC, `use cache`)                        | ⏳      |
-| 5     | Astro site + comparative writeups + a11y/perf budgets            | ⏳      |
+| 2     | React 19 SPA (Vite + Router + TanStack Query)                    | ✅ done |
+| 3     | Angular 22 SPA (signals, zoneless, Signal Forms)                 | ✅ done |
+| 4     | Next.js 16 (App Router, RSC, PPR, `proxy.ts` guard)              | ✅ done |
+| 5     | Astro site + comparative writeups + a11y/perf budgets            | ✅ done |
 | 6     | Vercel deploy, GitHub profile polish, launch                     | ⏳      |
+
+All three dashboards follow the same Clean Architecture — see
+`docs/adr/0004-clean-architecture-layers.md` and the site's
+[comparison page](apps/site/src/pages/comparison.astro).
 
 ## Repository layout
 
 ```
 apps/
   api/               Hono API: deterministic dataset, JWT auth, shared zod contract
-  dashboard-react/   (phase 2) React 19 SPA
-  dashboard-angular/ (phase 3) Angular 22 SPA
-  dashboard-next/    (phase 4) Next.js 16 RSC app
-  site/              (phase 5) Astro personal site + writeups
+  dashboard-react/   React 19 SPA
+  dashboard-angular/ Angular 22 SPA
+  dashboard-next/    Next.js 16 RSC app
+  site/              Astro personal site + writeups + comparison
 packages/
   api-client/        zod schemas + types + fetch client — THE contract
   design-tokens/     semantic CSS custom properties + Tailwind v4 bridge

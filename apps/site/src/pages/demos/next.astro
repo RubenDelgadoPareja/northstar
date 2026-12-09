@@ -1,0 +1,123 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CodeFigure from "../../components/CodeFigure.astro";
+import { demos, repoBaseUrl } from "../../data/demos";
+
+const app = demos.find((d) => d.id === "next")!;
+const others = demos.filter((d) => d.id !== "next");
+
+const serverSnippet = `// RSC pages: data flows through the use cases with the request's token.
+export default async function OverviewPage() {
+  const deps = await createServerDependencies();
+  const data = await deps.overview.execute(); // use case → repo → datasource
+  return <OverviewView data={data} />;
+}`;
+
+const islandsSnippet = `// The customers island: server-provided first page seeds the client cache,
+// then filters/sorting/pagination continue client-side — same use cases.
+const customers = useQuery({
+  queryKey: ["customers", query] as const,
+  queryFn: () => clientContainer.listCustomers.execute(query),
+  initialData: pageNumber === 1 && !debouncedSearch && !status
+    ? initialData  // streamed from the server page
+    : undefined,
+});`;
+
+const guardSnippet = `// src/proxy.ts — Next 16's middleware replacement: the guard runs before
+// any rendering, on every route in one place.
+export default function proxy(request: NextRequest) {
+  const hasToken = Boolean(request.cookies.get(TOKEN_COOKIE)?.value);
+  if (!hasToken && request.nextUrl.pathname !== "/login") {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
+  return NextResponse.next();
+}`;
+---
+
+<BaseLayout
+  title={`${app.title} — writeup`}
+  description="How the Northstar dashboard maps Clean Architecture onto Next.js 16 RSC: strict server/client layer split, proxy.ts guards and an honest caching decision."
+>
+  <section class="space-y-4">
+    <p class="text-sm font-semibold uppercase tracking-widest text-primary">Writeup</p>
+    <h1 class="text-4xl font-bold tracking-tight">{app.title}</h1>
+    <p class="max-w-2xl text-lg text-text-muted">{app.summary}</p>
+    <ul class="flex flex-wrap gap-1.5" aria-label="Stack">
+      {app.stack.map((tech) => <li class="rounded-full bg-surface-muted px-2.5 py-0.5 text-xs text-text-muted">{tech}</li>)}
+    </ul>
+  </section>
+
+  <section class="mt-12 space-y-4">
+    <h2 class="text-2xl font-semibold tracking-tight">Strict mapping, server first</h2>
+    <p class="max-w-2xl text-text-muted">
+      The settled rule: Server Components flow datasource → repository →
+      use case → page. The shell's user, the overview KPIs, the customers
+      first page and the customer record all load on the server through the
+      domain — no fetching in client components for data that can be served.
+    </p>
+    <CodeFigure label="A page is an async function over use cases" code={serverSnippet} />
+  </section>
+
+  <section class="mt-12 space-y-4">
+    <h2 class="text-2xl font-semibold tracking-tight">Islands hydrate the same architecture</h2>
+    <p class="max-w-2xl text-text-muted">
+      Interactive pieces (the filterable table, forms, the delete flow) run
+      against a <strong>second composition root</strong> built for the browser,
+      using the identical use cases. The server hands the island the first
+      page of data so the initial paint is never empty.
+    </p>
+    <CodeFigure label="Server initialData → client cache" code={islandsSnippet} />
+  </section>
+
+  <section class="mt-12 space-y-4">
+    <h2 class="text-2xl font-semibold tracking-tight">Where the guard lives</h2>
+    <p class="max-w-2xl text-text-muted">
+      <code>proxy.ts</code> (Next 16's middleware replacement) redirects
+      before rendering — the strongest guard of the three apps, and the reason
+      the token moved from localStorage into a cookie: the request has to
+      carry it.
+    </p>
+    <CodeFigure label="src/proxy.ts" code={guardSnippet} />
+  </section>
+
+  <section class="mt-12 space-y-4">
+    <h2 class="text-2xl font-semibold tracking-tight">The caching decision</h2>
+    <p class="max-w-2xl text-text-muted">
+      Next 16.5 ships with Cache Components enabled and this app deliberately
+      does not use <code>'use cache'</code>: every page is scoped to the
+      visitor's auth cookie, which the cache model excludes by design. What
+      the model still buys is visible in the build output — customer detail
+      routes render as <strong>◐ Partial Prerender</strong>: a static shell
+      with dynamic content streamed in. The token-scoped shell declares
+      <code>instant = false</code> and serves as blocking SSR, which is the
+      honest trade for a private dashboard.
+    </p>
+    <p class="max-w-2xl text-sm text-text-muted">
+      The build taught this directly: prerendering failed on
+      <code>cookies()</code> until the constraint was declared. Reading the
+      failure instead of fighting it is the lesson.
+    </p>
+  </section>
+
+  <section class="mt-12 rounded-lg border border-border bg-surface p-6">
+    <h2 class="font-semibold">Quality gates</h2>
+    <p class="mt-2 text-sm text-text-muted">
+      {app.metrics.unitTests} unit tests (the same ported domain + the login
+      island) and {app.metrics.e2eTests} Playwright + axe tests against the
+      real API and <code>next start</code>.
+    </p>
+    <a
+      href={`${repoBaseUrl}/tree/main/${app.sourcePath}`}
+      class="mt-4 inline-block text-sm font-medium text-primary hover:underline"
+    >
+      Read the source →
+    </a>
+  </section>
+
+  <nav class="mt-12 flex flex-wrap gap-3" aria-label="More writeups">
+    <a href="/comparison" class="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary hover:bg-primary-hover">
+      The comparison
+    </a>
+    {others.map((d) => <a href={`/demos/${d.id}`} class="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-surface-muted">{d.title}</a>)}
+  </nav>
+</BaseLayout>

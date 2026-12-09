@@ -1,0 +1,183 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CodeFigure from "../components/CodeFigure.astro";
+
+const reactDi = `// apps/dashboard-react/src/di/container.ts — hand-wired, one runtime
+export function createAppDependencies(apiUrl: string): AppDependencies {
+  const client = createApiClient({ baseUrl: apiUrl, getToken });
+  const dataSource = new ApiDataSource(client);
+  const customers = new ApiCustomersRepository(dataSource);
+
+  return {
+    listCustomers: new ListCustomersUseCase(customers),
+    deleteCustomer: new DeleteCustomerUseCase(customers),
+    // …one line per use case, all visible in a single file
+  };
+}`;
+
+const angularDi = `// apps/dashboard-angular/src/app/di/providers.ts — the DI container IS the API
+export function provideNorthstar(): EnvironmentProviders {
+  return makeEnvironmentProviders([
+    {
+      provide: CUSTOMERS_REPOSITORY,
+      useFactory: () =>
+        new ApiCustomersRepository(new ApiDataSource(createApiClient({ baseUrl: resolveApiUrl(), getToken }))),
+    },
+    {
+      provide: DeleteCustomerUseCase,
+      useFactory: (customers: CustomersRepository) => new DeleteCustomerUseCase(customers),
+      deps: [CUSTOMERS_REPOSITORY],
+    },
+  ]);
+}`;
+
+const nextDi = `// apps/dashboard-next/src/di/server.ts — one root per runtime
+export async function createServerDependencies() {
+  const jar = await cookies();
+  const token = jar.get(TOKEN_COOKIE)?.value ?? null;
+  return createAppDependencies(API_URL, () => token);
+}
+
+// apps/dashboard-next/src/di/client.ts — islands hydrate the same use cases
+export const clientContainer = createAppDependencies(API_URL, getBrowserToken);`;
+---
+
+<BaseLayout
+  title="The comparison — Northstar"
+  description="React SPA vs Angular SPA vs Next.js RSC: how the same Clean Architecture maps onto three stacks, and what each one costs and buys."
+>
+  <section class="space-y-4">
+    <p class="text-sm font-semibold uppercase tracking-widest text-primary">The comparison</p>
+    <h1 class="max-w-2xl text-4xl font-bold tracking-tight">
+      Same architecture, three stacks — what actually changed?
+    </h1>
+    <p class="max-w-2xl text-lg text-text-muted">
+      The domain layer (entities, policies, use cases, repository contracts)
+      was written once and ported three times without a single change. Everything
+      that follows is the part the framework owns.
+    </p>
+  </section>
+
+  <section class="mt-12">
+    <h2 class="text-2xl font-semibold tracking-tight">The matrix</h2>
+    <div
+      class="mt-4 overflow-x-auto"
+      tabindex="0"
+      role="region"
+      aria-label="Comparison matrix"
+    >
+      <table class="w-full min-w-3xl text-sm">
+        <thead class="border-b border-border text-left text-text-muted">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-medium">Dimension</th>
+            <th scope="col" class="px-4 py-3 font-medium">React SPA</th>
+            <th scope="col" class="px-4 py-3 font-medium">Angular SPA</th>
+            <th scope="col" class="px-4 py-3 font-medium">Next.js RSC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-border">
+            <th scope="row" class="px-4 py-3 font-medium">Server state</th>
+            <td class="px-4 py-3">TanStack Query wrapping use cases — cache, retries, invalidation in the client</td>
+            <td class="px-4 py-3"><code>resource&#40;&#123; params, loader &#125;&#41;</code> — signals all the way down</td>
+            <td class="px-4 py-3">RSC fetch on the server; islands continue with TanStack Query seeded by <code>initialData</code></td>
+          </tr>
+          <tr class="border-b border-border">
+            <th scope="row" class="px-4 py-3 font-medium">Forms</th>
+            <td class="px-4 py-3">React Hook Form + the shared contract schema via <code>zodResolver</code></td>
+            <td class="px-4 py-3">Signal Forms (<code>form()</code> + <code>[formField]</code>), native validators</td>
+            <td class="px-4 py-3">Same RHF island as React — server owns the data, client owns the typing</td>
+          </tr>
+          <tr class="border-b border-border">
+            <th scope="row" class="px-4 py-3 font-medium">Composition root</th>
+            <td class="px-4 py-3">A hand-written <code>container.ts</code> — one visible file</td>
+            <td class="px-4 py-3">InjectionTokens + <code>useFactory</code> — the framework's DI is the container</td>
+            <td class="px-4 py-3">Two roots: async cookie-scoped for RSC, singleton for islands</td>
+          </tr>
+          <tr class="border-b border-border">
+            <th scope="row" class="px-4 py-3 font-medium">Route guard</th>
+            <td class="px-4 py-3">Layout-level <code>&lt;Navigate /&gt;</code> boundary</td>
+            <td class="px-4 py-3">Functional <code>CanActivateFn</code> returning a <code>UrlTree</code></td>
+            <td class="px-4 py-3"><code>proxy.ts</code> redirect before any rendering happens</td>
+          </tr>
+          <tr class="border-b border-border">
+            <th scope="row" class="px-4 py-3 font-medium">Session token</th>
+            <td class="px-4 py-3">localStorage</td>
+            <td class="px-4 py-3">localStorage</td>
+            <td class="px-4 py-3">Cookie — the guard and RSC data loading need it on the request</td>
+          </tr>
+          <tr class="border-b border-border">
+            <th scope="row" class="px-4 py-3 font-medium">Bundles</th>
+            <td class="px-4 py-3">Manual chunks: vendor 106 KB, charts 186 KB, app 410 KB</td>
+            <td class="px-4 py-3">Declarative lazy routes: Chart.js ships only with the overview chunk (initial ~719 KB with the framework)</td>
+            <td class="px-4 py-3">Server-first: detail routes prerender shells (◐ PPR); JS only where islands exist</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 font-medium">Testing</th>
+            <td class="px-4 py-3" colspan="3">
+              The same 13-spec Playwright + axe suite, mirrored app to app
+              against the real API — identical selectors work because the UI
+              markup was designed to match.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mt-12">
+    <h2 class="text-2xl font-semibold tracking-tight">Three composition roots, one idea</h2>
+    <p class="mt-2 max-w-2xl text-text-muted">
+      If you only read one thing: how each stack answers "where do the layers
+      get wired together" tells you most of what the framework is.
+    </p>
+    <CodeFigure label="React — you are the container" code={reactDi} />
+    <CodeFigure label="Angular — the DI container is the API surface" code={angularDi} />
+    <CodeFigure label="Next.js — the runtime split is the constraint" code={nextDi} />
+  </section>
+
+  <section class="mt-12 space-y-6">
+    <h2 class="text-2xl font-semibold tracking-tight">What I'd choose, and when</h2>
+    <div class="space-y-3">
+      <div class="rounded-lg border border-border bg-surface p-6">
+        <h3 class="font-semibold">A content-heavy site where SEO pays the bills</h3>
+        <p class="mt-2 text-sm text-text-muted">
+          Next.js, no contest. Server-first is the honest default, PPR gives you
+          static shells with streamed data, and <code>proxy.ts</code> is the
+          cleanest guard of the three. The cost: two composition roots and
+          permanent thinking about "where does this run".
+        </p>
+      </div>
+      <div class="rounded-lg border border-border bg-surface p-6">
+        <h3 class="font-semibold">A long-lived app inside an Angular organization</h3>
+        <p class="mt-2 text-sm text-text-muted">
+          Angular 22 earned its keep here: signals plus <code>resource()</code>
+          removed most of the ceremony I remembered, Signal Forms are genuinely
+          good, and DI makes the architecture legible to big teams. The heavier
+          initial bundle is the tax for the structure.
+        </p>
+      </div>
+      <div class="rounded-lg border border-border bg-surface p-6">
+        <h3 class="font-semibold">A product team shipping fast with full UI control</h3>
+        <p class="mt-2 text-sm text-text-muted">
+          React SPA. Nothing between you and the DOM, the entire ecosystem at
+          your fingertips, and the smallest conceptual surface — at the price of
+          owning every decision (routing, caching, structure) yourself.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-12 rounded-lg border border-border bg-surface p-6">
+    <h2 class="text-xl font-semibold tracking-tight">The caching note</h2>
+    <p class="mt-2 text-sm text-text-muted">
+      Next 16.5 ships with Cache Components enabled, and this project
+      deliberately does not use <code>'use cache'</code>: every dashboard page
+      is scoped to the visitor's auth token, which the cache model excludes by
+      design. The build still shows what the model buys — customer detail
+      routes render as ◐ Partial Prerender with dynamic content streamed
+      behind a static shell. Knowing what <em>not</em> to cache was the most
+      instructive decision of the Next phase.
+    </p>
+  </section>
+</BaseLayout>

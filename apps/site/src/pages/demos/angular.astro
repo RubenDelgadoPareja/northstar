@@ -1,0 +1,119 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CodeFigure from "../../components/CodeFigure.astro";
+import { demos, repoBaseUrl } from "../../data/demos";
+
+const app = demos.find((d) => d.id === "angular")!;
+const others = demos.filter((d) => d.id !== "angular");
+
+const diSnippet = `// The domain contracts become InjectionTokens; use cases are built by
+// factories — so the domain itself never imports Angular.
+export function provideNorthstar(): EnvironmentProviders {
+  return makeEnvironmentProviders([
+    {
+      provide: CUSTOMERS_REPOSITORY,
+      useFactory: () => new ApiCustomersRepository(/* … */),
+    },
+    {
+      provide: DeleteCustomerUseCase,
+      useFactory: (customers: CustomersRepository) => new DeleteCustomerUseCase(customers),
+      deps: [CUSTOMERS_REPOSITORY],
+    },
+  ]);
+}`;
+
+const resourceSnippet = `// Server state as a signal: params is what re-runs the loader.
+readonly customers: ResourceRef<Paginated<Customer> | undefined> = resource({
+  params: () => this.query(), // reactive: filters change → loader re-runs
+  loader: ({ params }) => this.listCustomers.execute(params ?? {}),
+});`;
+
+const formSnippet = `// Signal Forms (stable in v22): form() + [formField], typed model.
+protected readonly form = form(this.model, (path) => {
+  required(path.company, { message: "Company is required" });
+  email(path.email, { message: "Enter a valid email address" });
+  min(path.mrr, 0, { message: "MRR cannot be negative" });
+});`;
+---
+
+<BaseLayout
+  title={`${app.title} — writeup`}
+  description="How the Northstar dashboard maps Clean Architecture onto Angular 22: signals, Signal Forms, resource(), InjectionTokens and zoneless rendering."
+>
+  <section class="space-y-4">
+    <p class="text-sm font-semibold uppercase tracking-widest text-primary">Writeup</p>
+    <h1 class="text-4xl font-bold tracking-tight">{app.title}</h1>
+    <p class="max-w-2xl text-lg text-text-muted">{app.summary}</p>
+    <ul class="flex flex-wrap gap-1.5" aria-label="Stack">
+      {app.stack.map((tech) => <li class="rounded-full bg-surface-muted px-2.5 py-0.5 text-xs text-text-muted">{tech}</li>)}
+    </ul>
+  </section>
+
+  <section class="mt-12 space-y-4">
+    <h2 class="text-2xl font-semibold tracking-tight">The portability proof</h2>
+    <p class="max-w-2xl text-text-muted">
+      The strongest claim of this architecture isn't an opinion — it happened:
+      the entire <code>domain/</code> and <code>data/</code> layers were copied
+      from the React app <strong>byte-for-byte</strong> and pass the same tests
+      under Angular's Vitest runner. If your "business logic" can't move
+      between frameworks, it was never business logic — it was framework code
+      in disguise.
+    </p>
+  </section>
+
+  <section class="mt-12 space-y-4">
+    <h2 class="text-2xl font-semibold tracking-tight">DI as the composition root</h2>
+    <p class="max-w-2xl text-text-muted">
+      Where React hand-wires a container file, Angular answers with its DI
+      container: repository contracts become InjectionTokens, use cases are
+      constructed by factories with <code>deps</code>, and the domain stays
+      free of Angular imports.
+    </p>
+    <CodeFigure label="src/app/di/providers.ts" code={diSnippet} />
+  </section>
+
+  <section class="mt-12 space-y-4">
+    <h2 class="text-2xl font-semibold tracking-tight">Server state as a signal</h2>
+    <p class="max-w-2xl text-text-muted">
+      <code>resource()</code> is Angular's answer to "async data in the
+      signals world" — and the docs taught me the hard rule: without
+      <code>params</code>, the loader never re-runs. Filters live in signals;
+      the loader reads them through <code>params</code>.
+    </p>
+    <CodeFigure label="The customers view model" code={resourceSnippet} />
+  </section>
+
+  <section class="mt-12 space-y-4">
+    <h2 class="text-2xl font-semibold tracking-tight">Signal Forms, honestly</h2>
+    <p class="max-w-2xl text-text-muted">
+      The v22-stable API (<code>form()</code> + <code>[formField]</code> from
+      <code>@angular/forms/signals</code>) is genuinely good: typed models,
+      native validators, per-field error signals. One compiler-enforced
+      surprise: <code>[formField]</code> forbids setting the
+      <code>min</code> attribute on the node — the validator owns it.
+    </p>
+    <CodeFigure label="The customer form" code={formSnippet} />
+  </section>
+
+  <section class="mt-12 rounded-lg border border-border bg-surface p-6">
+    <h2 class="font-semibold">Quality gates</h2>
+    <p class="mt-2 text-sm text-text-muted">
+      {app.metrics.unitTests} unit tests (the ported domain, unchanged) and
+      {app.metrics.e2eTests} Playwright + axe tests — the same specs as the
+      React app, first run green, because the markup was designed to match.
+    </p>
+    <a
+      href={`${repoBaseUrl}/tree/main/${app.sourcePath}`}
+      class="mt-4 inline-block text-sm font-medium text-primary hover:underline"
+    >
+      Read the source →
+    </a>
+  </section>
+
+  <nav class="mt-12 flex flex-wrap gap-3" aria-label="More writeups">
+    <a href="/comparison" class="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary hover:bg-primary-hover">
+      The comparison
+    </a>
+    {others.map((d) => <a href={`/demos/${d.id}`} class="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-surface-muted">{d.title}</a>)}
+  </nav>
+</BaseLayout>

@@ -1,0 +1,117 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CodeFigure from "../../components/CodeFigure.astro";
+import { demos, repoBaseUrl } from "../../data/demos";
+
+const app = demos.find((d) => d.id === "react")!;
+const others = demos.filter((d) => d.id !== "react");
+
+const containerSnippet = `// The whole architecture in one place: transport → datasource → repo → use case.
+export function createAppDependencies(apiUrl: string): AppDependencies {
+  const client = createApiClient({ baseUrl: apiUrl, getToken });
+  const dataSource = new ApiDataSource(client);
+  const customers = new ApiCustomersRepository(dataSource);
+
+  return {
+    listCustomers: new ListCustomersUseCase(customers),
+    createCustomer: new CreateCustomerUseCase(customers),
+    deleteCustomer: new DeleteCustomerUseCase(customers),
+    // …
+  };
+}`;
+
+const formSnippet = `// The form validates with the API's own contract schema — client and
+// server literally cannot disagree about what a valid customer is.
+const resolver: Resolver<CustomerFormValues> =
+  zodResolver(customerInputSchema) as Resolver<CustomerFormValues>;`;
+
+const rulesSnippet = `// Business rules live in the domain, surfaced as typed errors.
+export class DeleteCustomerUseCase {
+  async execute(id: string, confirmed = false): Promise<{ ok: boolean }> {
+    const customer = await this.customers.get(id);
+    assertDeletionAllowed(customer, confirmed); // throws a DomainError
+    return this.customers.delete(id);
+  }
+}`;
+---
+
+<BaseLayout
+  title={`${app.title} — writeup`}
+  description="How the Northstar dashboard maps Clean Architecture onto a React 19 SPA with TanStack Query, React Hook Form and a hand-wired composition root."
+>
+  <section class="space-y-4">
+    <p class="text-sm font-semibold uppercase tracking-widest text-primary">Writeup</p>
+    <h1 class="text-4xl font-bold tracking-tight">{app.title}</h1>
+    <p class="max-w-2xl text-lg text-text-muted">{app.summary}</p>
+    <ul class="flex flex-wrap gap-1.5" aria-label="Stack">
+      {app.stack.map((tech) => <li class="rounded-full bg-surface-muted px-2.5 py-0.5 text-xs text-text-muted">{tech}</li>)}
+    </ul>
+  </section>
+
+  <section class="mt-12 space-y-4">
+    <h2 class="text-2xl font-semibold tracking-tight">How the layers map</h2>
+    <p class="max-w-2xl text-text-muted">
+      Views and view models (custom hooks) live in <code>presentation/</code>,
+      the domain owns contracts and rules, the data layer implements the
+      contracts, and a hand-written composition root wires it all. React has no
+      DI — so <strong>you are the container</strong>, and that's a feature:
+      every dependency is visible in one file.
+    </p>
+    <CodeFigure label="src/di/container.ts" code={containerSnippet} />
+  </section>
+
+  <section class="mt-12 space-y-4">
+    <h2 class="text-2xl font-semibold tracking-tight">Forms that can't drift</h2>
+    <p class="max-w-2xl text-text-muted">
+      Format validation is the shared contract schema; business rules are NOT
+      here — they live in the use cases as typed domain errors the view model
+      catches and translates into readable messages.
+    </p>
+    <CodeFigure label="The resolver — one schema for form, client and server" code={formSnippet} />
+    <CodeFigure label="A business rule, not a validation rule" code={rulesSnippet} />
+  </section>
+
+  <section class="mt-12 space-y-4">
+    <h2 class="text-2xl font-semibold tracking-tight">What surprised me</h2>
+    <ul class="list-inside list-disc space-y-2 text-text-muted">
+      <li>
+        The E2E suite caught real accessibility bugs: Chart.js canvases without
+        <code>role="img"</code>, an empty <code>&lt;th&gt;</code>, an
+        aria-label that didn't contain its visible text. Lint alone would have
+        missed the first one.
+      </li>
+      <li>
+        SPA route changes resolve <em>before</em> the new page mounts — tests
+        must assert the URL before filling, or they fill the previous page.
+        This race is invisible in dev and flakes in CI.
+      </li>
+      <li>
+        A global <code>QueryCache</code> error handler turns every 401 into a
+        clean logout. Three lines of code removed an entire class of
+        "what happens when my token expires" bugs.
+      </li>
+    </ul>
+  </section>
+
+  <section class="mt-12 rounded-lg border border-border bg-surface p-6">
+    <h2 class="font-semibold">Quality gates</h2>
+    <p class="mt-2 text-sm text-text-muted">
+      {app.metrics.unitTests} unit tests (domain rules against fake
+      repositories — no HTTP, no framework) and {app.metrics.e2eTests}
+      Playwright + axe tests against the real API and a production build.
+    </p>
+    <a
+      href={`${repoBaseUrl}/tree/main/${app.sourcePath}`}
+      class="mt-4 inline-block text-sm font-medium text-primary hover:underline"
+    >
+      Read the source →
+    </a>
+  </section>
+
+  <nav class="mt-12 flex flex-wrap gap-3" aria-label="More writeups">
+    <a href="/comparison" class="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary hover:bg-primary-hover">
+      The comparison
+    </a>
+    {others.map((d) => <a href={`/demos/${d.id}`} class="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-surface-muted">{d.title}</a>)}
+  </nav>
+</BaseLayout>

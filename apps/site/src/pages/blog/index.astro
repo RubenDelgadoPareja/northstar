@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+// Blog infrastructure (Content Collections) is wired and waiting; publishing
+// is deliberately deferred so the site never ships an abandoned blog.
+---
+
+<BaseLayout
+  title="Blog — Ruben Delgado"
+  description="Technical writing on frontend architecture. Coming soon."
+>
+  <section class="space-y-4">
+    <p class="text-sm font-semibold uppercase tracking-widest text-primary">Blog</p>
+    <h1 class="text-4xl font-bold tracking-tight">Nothing published yet</h1>
+    <p class="max-w-2xl text-lg text-text-muted">
+      The writing pipeline is ready — topics queued up from building this
+      project:
+    </p>
+    <ul class="list-inside list-disc space-y-1 text-text-muted">
+      <li>What actually changed porting one Clean Architecture to three frameworks</li>
+      <li>The E2E races nobody warns you about (SPA clicks, shared backends, unique data)</li>
+      <li>Signal Forms in production: the v22 API, one month in</li>
+    </ul>
+  </section>
+</BaseLayout>

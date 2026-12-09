@@ -1,0 +1,67 @@
+---
+import type { DemoApp } from "../data/demos";
+import { repoBaseUrl } from "../data/demos";
+
+interface Props {
+  app: DemoApp;
+}
+
+const { app } = Astro.props;
+---
+
+<article
+  class="flex h-full flex-col gap-4 rounded-lg border border-border bg-surface p-6 shadow-sm"
+>
+  <div>
+    <p class="text-xs font-semibold uppercase tracking-wider text-primary">{app.tagline}</p>
+    <h3 class="mt-1 text-lg font-semibold">{app.title}</h3>
+  </div>
+
+  <ul class="flex flex-wrap gap-1.5" aria-label="Stack">
+    {
+      app.stack.map((tech) => (
+        <li class="rounded-full bg-surface-muted px-2.5 py-0.5 text-xs text-text-muted">
+          {tech}
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="text-sm text-text-muted">{app.summary}</p>
+
+  <div class="mt-auto flex flex-wrap items-center gap-3 pt-2">
+    <a
+      href={`/demos/${app.id}`}
+      class="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary hover:bg-primary-hover"
+    >
+      Read the writeup
+    </a>
+    {
+      app.deployUrl ? (
+        <a
+          href={app.deployUrl}
+          class="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-surface-muted"
+        >
+          Live demo
+        </a>
+      ) : (
+        <span
+          class="rounded-md border border-border px-4 py-2 text-sm font-medium text-text-muted"
+          title="Deploying in the next phase of the project"
+        >
+          Live demo — soon
+        </span>
+      )
+    }
+    <a
+      href={`${repoBaseUrl}/tree/main/${app.sourcePath}`}
+      class="text-sm text-text-muted hover:text-primary"
+    >
+      Source
+    </a>
+  </div>
+
+  <p class="text-xs text-text-muted">
+    {app.metrics.unitTests} unit tests · {app.metrics.e2eTests} E2E (Playwright + axe)
+  </p>
+</article>

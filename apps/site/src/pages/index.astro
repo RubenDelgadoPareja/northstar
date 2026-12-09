@@ -1,0 +1,127 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DemoCard from "../components/DemoCard.astro";
+import { demos, repoBaseUrl } from "../data/demos";
+
+const totalUnitTests = demos.reduce((sum, app) => sum + app.metrics.unitTests, 0) + 24; // API + contract packages
+const totalE2eTests = demos.reduce((sum, app) => sum + app.metrics.e2eTests, 0);
+---
+
+<BaseLayout
+  title="Ruben Delgado — Frontend engineer"
+  description="One SaaS dashboard built three times — React, Angular and Next.js — against a single API and a shared Clean Architecture. Frontend engineering portfolio of Ruben Delgado."
+>
+  <section class="space-y-4">
+    <p class="text-sm font-semibold uppercase tracking-widest text-primary">Northstar</p>
+    <h1 class="max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl">
+      One dashboard. Three frameworks. One architecture.
+    </h1>
+    <p class="max-w-2xl text-lg text-text-muted">
+      I built the same SaaS product as a React SPA, an Angular SPA and a Next.js
+      RSC app — same domain, same API, same design tokens, same business rules —
+      then wrote down what each stack actually costs and buys.
+    </p>
+    <div class="flex flex-wrap gap-3 pt-2">
+      <a
+        href="/comparison"
+        class="rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary hover:bg-primary-hover"
+      >
+        Read the comparison
+      </a>
+      <a
+        href={repoBaseUrl}
+        class="rounded-md border border-border px-5 py-2.5 text-sm font-semibold hover:bg-surface-muted"
+      >
+        Source on GitHub
+      </a>
+    </div>
+  </section>
+
+  <section id="demos" class="mt-16 scroll-mt-20 space-y-4">
+    <h2 class="text-2xl font-semibold tracking-tight">The three apps</h2>
+    <p class="max-w-2xl text-text-muted">
+      Identical feature set: login with guards, overview with live charts, a
+      customers table with accessible sorting and filtering, CRUD with validated
+      forms, dark mode. Identical domain rules:
+      <em>trial customers cannot carry revenue</em>, and
+      <em>deleting a paying customer requires confirmation</em>.
+    </p>
+    <div class="grid grid-cols-1 gap-6 pt-4 lg:grid-cols-3">
+      {demos.map((app) => <DemoCard app={app} />)}
+    </div>
+  </section>
+
+  <section class="mt-16 space-y-4">
+    <h2 class="text-2xl font-semibold tracking-tight">How the repo is built</h2>
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div class="rounded-lg border border-border bg-surface p-6">
+        <h3 class="font-semibold">One contract, three clients</h3>
+        <p class="mt-2 text-sm text-text-muted">
+          A single zod schema package defines the API contract. The server
+          validates its own responses against it, all three apps consume it, and
+          even the React form validates with the same schema — client and server
+          cannot disagree about what a valid customer is.
+        </p>
+      </div>
+      <div class="rounded-lg border border-border bg-surface p-6">
+        <h3 class="font-semibold">Layers, not vibes</h3>
+        <p class="mt-2 text-sm text-text-muted">
+          Every app maps the same Clean Architecture — view → view model →
+          use case → repository → datasource — with the domain owning the
+          contracts. The proof: Angular's domain was ported from React
+          byte-for-byte and passes the same tests.
+        </p>
+      </div>
+      <div class="rounded-lg border border-border bg-surface p-6">
+        <h3 class="font-semibold">Quality gates in CI</h3>
+        <p class="mt-2 text-sm text-text-muted">
+          {totalUnitTests} unit tests, {totalE2eTests} end-to-end tests
+          (Playwright + axe against the real API), lint, typecheck and build on
+          every push, per app. Four CI jobs: verify plus one E2E suite per
+          dashboard.
+        </p>
+      </div>
+      <div class="rounded-lg border border-border bg-surface p-6">
+        <h3 class="font-semibold">One visual language</h3>
+        <p class="mt-2 text-sm text-text-muted">
+          Semantic design tokens (colors, radii, shadows, fonts) live in a
+          shared package and feed Tailwind v4 in all four apps — including this
+          site. Dark mode is a class toggle and zero `dark:` variants.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="mt-16 scroll-mt-20 space-y-4">
+    <h2 class="text-2xl font-semibold tracking-tight">About me</h2>
+    <div class="space-y-3 text-text-muted">
+      <!-- TODO: replace this placeholder bio with your real background. -->
+      <p>
+        I'm Ruben Delgado, a frontend engineer who cares about the parts users
+        can't see: contracts that can't drift, tests that run before opinions,
+        and architectures that survive a framework migration.
+      </p>
+      <!-- TODO: add your real experience highlights here (2–4 bullets). -->
+      <ul class="list-inside list-disc space-y-1 text-sm">
+        <li>Years shipping production UIs across React and Angular teams.</li>
+        <li>Comfortable owning the whole path: API contract to paint.</li>
+        <li>Accessibility as a gate, not a wish.</li>
+      </ul>
+    </div>
+    <div class="flex flex-wrap gap-3 pt-2">
+      <!-- TODO: confirm these links/contacts before launch. -->
+      <a
+        href="https://github.com/rubendelgado"
+        class="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-surface-muted"
+      >
+        GitHub
+      </a>
+      <span class="rounded-md border border-border px-4 py-2 text-sm font-medium text-text-muted">
+        LinkedIn — add link
+      </span>
+      <span class="rounded-md border border-border px-4 py-2 text-sm font-medium text-text-muted">
+        Email — add address
+      </span>
+    </div>
+  </section>
+</BaseLayout>

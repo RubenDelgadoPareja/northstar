@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "@northstar/design-tokens/tailwind.css";
+
+/* Base styles driven entirely by the shared semantic tokens, so light/dark
+   switching needs no `dark:` variants anywhere in the site. */
+body {
+  background-color: var(--ns-bg);
+  color: var(--ns-text);
+  font-family: var(--ns-font-sans);
+}
+
+pre {
+  font-family: var(--ns-font-mono);
+}
