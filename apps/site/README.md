@@ -41,5 +41,5 @@ and writeups, and unknown routes hit the 404 page.
   with `http-server` instead (predictable in CI, serves `404.html` too).
 - The theme bootstrap script and the `ns-theme` storage key match the
   dashboards, so the whole family switches light/dark consistently.
-- Deploy URLs for the demos are `null` on purpose until the deploy phase
-  pins the Vercel projects; the landing renders "Live demo — soon".
+- Live demo URLs in `src/data/demos.ts` point at the Vercel projects;
+  the production site itself deploys from `apps/site` on every push.
