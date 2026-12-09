@@ -3,8 +3,7 @@
  * always agree with each other (and with what is actually deployed).
  */
 
-// Deploy URLs land here once the Vercel projects exist (phase 6);
-// `repoBaseUrl` is already final.
+// Deploy URLs are pinned to the Vercel projects (phase 6 complete).
 export const repoBaseUrl = "https://github.com/RubenDelgadoPareja/northstar";
 
 export interface DemoApp {
@@ -33,7 +32,7 @@ export const demos: DemoApp[] = [
       "Charts split into their own vendor chunk (186 KB, cached forever)",
     ],
     metrics: { unitTests: 28, e2eTests: 13 },
-    deployUrl: null,
+    deployUrl: "https://northstar-react-ruben051199-8386s-projects.vercel.app",
     sourcePath: "apps/dashboard-react",
   },
   {
@@ -56,7 +55,7 @@ export const demos: DemoApp[] = [
       "Every page lazy-loads via loadComponent — Chart.js ships only with the overview chunk",
     ],
     metrics: { unitTests: 16, e2eTests: 13 },
-    deployUrl: null,
+    deployUrl: "https://northstar-angular-ruben051199-8386s-projects.vercel.app",
     sourcePath: "apps/dashboard-angular",
   },
   {
@@ -79,7 +78,7 @@ export const demos: DemoApp[] = [
       "Customer detail renders as ◐ Partial Prerender: static shell, dynamic content streamed",
     ],
     metrics: { unitTests: 18, e2eTests: 13 },
-    deployUrl: null,
+    deployUrl: "https://northstar-next-ruben051199-8386s-projects.vercel.app",
     sourcePath: "apps/dashboard-next",
   },
 ];

@@ -30,7 +30,7 @@ against a single API and one Clean Architecture.
 | **Site** | Astro · Content Collections |
 
 🔗 [Explore the repo](https://github.com/RubenDelgadoPareja/northstar) ·
-[Live comparison writeup](https://rubendelgado.vercel.app/comparison)
+[Live comparison writeup](https://rubendelgado-ruben051199-8386s-projects.vercel.app/comparison)
 
 ## 🛠️ Daily drivers
 
