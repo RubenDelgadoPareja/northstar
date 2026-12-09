@@ -27,6 +27,9 @@
       "allowedVersions": {
         "eslint-plugin-jsx-a11y>eslint": "10"
       }
+    },
+    "overrides": {
+      "vite@8.4.2": "8.3.8"
     }
   }
 }

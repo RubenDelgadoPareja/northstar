@@ -1,4 +1,4 @@
-import { ArcElement, Chart, Legend, Tooltip } from 'chart.js';
+import { ArcElement, Chart, DoughnutController, Legend, Tooltip } from 'chart.js';
 import {
   Component,
   type ElementRef,
@@ -11,7 +11,7 @@ import {
 import type { Overview } from '../../domain/entities';
 import { cssVar } from './chart-utils';
 
-Chart.register(ArcElement, Tooltip, Legend);
+Chart.register(ArcElement, DoughnutController, Tooltip, Legend);
 
 const STATUS_COLORS: Record<string, string> = {
   active: '--ns-chart-1',

@@ -1,4 +1,4 @@
-import { Component, inject, resource, signal, viewChild } from '@angular/core';
+import { Component, type ElementRef, inject, resource, signal, viewChild } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { ActiveCustomerDeletionRequiresConfirmationError } from '../../domain/errors';
@@ -90,7 +90,7 @@ import { formatCurrency, formatDate } from '../lib/format';
           <div class="mt-6 flex justify-end gap-3">
             <button
               type="button"
-              (click)="dialog.close()"
+              (click)="cancelDelete()"
               class="rounded-md border border-border px-4 py-2 text-sm"
             >
               Cancel
@@ -119,7 +119,7 @@ export class CustomerDetailPage {
 
   protected readonly customer = resource({ loader: () => this.getCustomer.execute(this.id) });
   protected readonly deleting = signal(false);
-  protected readonly dialog = viewChild.required<HTMLDialogElement>('dialog');
+  protected readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
   protected readonly formatCurrency = formatCurrency;
   protected readonly formatDate = formatDate;
@@ -134,11 +134,15 @@ export class CustomerDetailPage {
       await this.router.navigate(['/customers']);
     } catch (error) {
       if (error instanceof ActiveCustomerDeletionRequiresConfirmationError) {
-        this.dialog().showModal();
+        this.dialog().nativeElement.showModal();
         return;
       }
       throw error;
     }
+  }
+
+  protected cancelDelete(): void {
+    this.dialog().nativeElement.close();
   }
 
   protected async confirmDelete(): Promise<void> {
