@@ -1,0 +1,11 @@
+{
+  "name": "@northstar/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Single source of truth for Northstar's visual language: semantic CSS custom properties plus a Tailwind v4 @theme bridge, shared by Astro, React, Angular and Next.js apps.",
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./tailwind.css": "./tailwind.css"
+  }
+}

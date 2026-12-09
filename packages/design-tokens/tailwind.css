@@ -1,0 +1,50 @@
+/*
+ * Tailwind v4 bridge for Northstar design tokens.
+ *
+ * Usage in each app's global stylesheet (Tailwind v4, CSS-first config):
+ *
+ *   @import "tailwindcss";
+ *   @import "@northstar/design-tokens/tailwind.css";
+ *
+ * This maps the semantic custom properties from tokens.css into Tailwind
+ * theme keys, so every app renders identically with utilities such as
+ * `bg-surface`, `text-text-muted`, `border-border`, `bg-primary`, etc.
+ */
+
+@import "./tokens.css";
+
+@theme inline {
+  --color-bg: var(--ns-bg);
+  --color-surface: var(--ns-surface);
+  --color-surface-muted: var(--ns-surface-muted);
+  --color-border: var(--ns-border);
+  --color-text: var(--ns-text);
+  --color-text-muted: var(--ns-text-muted);
+  --color-primary: var(--ns-primary);
+  --color-primary-hover: var(--ns-primary-hover);
+  --color-on-primary: var(--ns-on-primary);
+  --color-danger: var(--ns-danger);
+  --color-success: var(--ns-success);
+  --color-warning: var(--ns-warning);
+  --color-accent-50: var(--ns-accent-50);
+  --color-accent-100: var(--ns-accent-100);
+  --color-accent-200: var(--ns-accent-200);
+  --color-accent-300: var(--ns-accent-300);
+  --color-accent-400: var(--ns-accent-400);
+  --color-accent-500: var(--ns-accent-500);
+  --color-accent-600: var(--ns-accent-600);
+  --color-accent-700: var(--ns-accent-700);
+  --color-accent-800: var(--ns-accent-800);
+  --color-accent-900: var(--ns-accent-900);
+  --color-chart-1: var(--ns-chart-1);
+  --color-chart-2: var(--ns-chart-2);
+  --color-chart-3: var(--ns-chart-3);
+  --color-chart-4: var(--ns-chart-4);
+  --radius-sm: var(--ns-radius-sm);
+  --radius-md: var(--ns-radius-md);
+  --radius-lg: var(--ns-radius-lg);
+  --shadow-sm: var(--ns-shadow-sm);
+  --shadow-md: var(--ns-shadow-md);
+  --font-sans: var(--ns-font-sans);
+  --font-mono: var(--ns-font-mono);
+}

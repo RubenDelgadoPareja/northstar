@@ -1,0 +1,79 @@
+/*
+ * Northstar design tokens — semantic CSS custom properties.
+ * This file is the single source of truth for the visual language
+ * shared by every app in the monorepo (Astro site + 3 dashboards).
+ *
+ * Usage: import it once at the root of each app's stylesheet.
+ * Dark mode: toggle the `dark` class on <html>.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* accent scale (indigo) */
+  --ns-accent-50: #eef2ff;
+  --ns-accent-100: #e0e7ff;
+  --ns-accent-200: #c7d2fe;
+  --ns-accent-300: #a5b4fc;
+  --ns-accent-400: #818cf8;
+  --ns-accent-500: #6366f1;
+  --ns-accent-600: #4f46e5;
+  --ns-accent-700: #4338ca;
+  --ns-accent-800: #3730a3;
+  --ns-accent-900: #312e81;
+
+  /* semantic — light */
+  --ns-bg: #f8fafc;
+  --ns-surface: #ffffff;
+  --ns-surface-muted: #f1f5f9;
+  --ns-border: #e2e8f0;
+  --ns-text: #0f172a;
+  --ns-text-muted: #475569;
+  --ns-primary: var(--ns-accent-600);
+  --ns-primary-hover: var(--ns-accent-700);
+  --ns-on-primary: #ffffff;
+  --ns-danger: #dc2626;
+  --ns-success: #16a34a;
+  --ns-warning: #d97706;
+  --ns-chart-1: #6366f1;
+  --ns-chart-2: #22d3ee;
+  --ns-chart-3: #f59e0b;
+  --ns-chart-4: #34d399;
+
+  /* radii */
+  --ns-radius-sm: 6px;
+  --ns-radius-md: 10px;
+  --ns-radius-lg: 16px;
+
+  /* elevation */
+  --ns-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --ns-shadow-md: 0 4px 12px rgb(15 23 42 / 0.08);
+
+  /* typography */
+  --ns-font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --ns-font-mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* semantic — dark */
+  --ns-bg: #0b1120;
+  --ns-surface: #131a2b;
+  --ns-surface-muted: #1b2438;
+  --ns-border: #263149;
+  --ns-text: #e2e8f0;
+  --ns-text-muted: #94a3b8;
+  --ns-primary: var(--ns-accent-400);
+  --ns-primary-hover: var(--ns-accent-300);
+  --ns-on-primary: #1e1b4b;
+  --ns-danger: #f87171;
+  --ns-success: #4ade80;
+  --ns-warning: #fbbf24;
+  --ns-chart-1: #818cf8;
+  --ns-chart-2: #67e8f9;
+  --ns-chart-3: #fcd34d;
+  --ns-chart-4: #6ee7b7;
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@northstar/test-utils",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared test fixtures and factories for Northstar apps and packages.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@northstar/api-client": "workspace:*"
+  },
+  "devDependencies": {
+    "@northstar/eslint-config": "workspace:*",
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.0.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.75.0"
+  }
+}

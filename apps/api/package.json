@@ -1,0 +1,31 @@
+{
+  "name": "@northstar/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/dev-server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@northstar/api-client": "workspace:*",
+    "hono": "^4.0.0",
+    "jose": "^6.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@hono/node-server": "^1.13.0",
+    "@northstar/eslint-config": "workspace:*",
+    "@northstar/test-utils": "workspace:*",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^3.0.0"
+  }
+}

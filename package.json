@@ -1,0 +1,25 @@
+{
+  "name": "northstar",
+  "private": true,
+  "description": "Senior frontend showcase: one SaaS dashboard (Northstar Analytics) built in React, Angular and Next.js against a single shared API, plus my personal site built with Astro.",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "dev:api": "pnpm --filter @northstar/api dev",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "turbo": "^2.11.14"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}
