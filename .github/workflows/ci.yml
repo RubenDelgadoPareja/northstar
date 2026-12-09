@@ -62,7 +62,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build API and app
-        run: pnpm --filter @northstar/api build && pnpm --filter @northstar/dashboard-react build
+        run: pnpm --filter @northstar/api... build && pnpm --filter @northstar/dashboard-react build
 
       - name: Install Playwright browser
         run: pnpm --filter @northstar/dashboard-react exec playwright install --with-deps chromium
@@ -93,7 +93,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build API and app
-        run: pnpm --filter @northstar/api build && pnpm --filter @northstar/dashboard-angular build
+        run: pnpm --filter @northstar/api... build && pnpm --filter @northstar/dashboard-angular build
 
       - name: Install Playwright browser
         run: pnpm --filter @northstar/dashboard-angular exec playwright install --with-deps chromium
@@ -124,7 +124,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build API and app
-        run: pnpm --filter @northstar/api build && pnpm --filter @northstar/dashboard-next build
+        run: pnpm --filter @northstar/api... build && pnpm --filter @northstar/dashboard-next build
 
       - name: Install Playwright browser
         run: pnpm --filter @northstar/dashboard-next exec playwright install --with-deps chromium
