@@ -69,3 +69,9 @@ pick the closest and update the README + repo description afterwards).
   keep "Root directory" scoped to each app and leave install settings alone.
 - `JWT_SECRET` missing makes the API refuse to boot in production
   (fail-fast by design — see `apps/api/src/env.ts`).
+- The Angular and Next apps set `installCommand` to
+  `pnpm install --no-frozen-lockfile` in their `vercel.json`: Vercel runs the
+  install from the app's root directory, where pnpm's frozen check compares
+  against the virtual store state instead of the (verified-correct) lockfile
+  importer. The lockfile itself is accurate; the flag only skips the
+  confused subdir check.
