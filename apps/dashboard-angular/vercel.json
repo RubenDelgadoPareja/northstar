@@ -1,4 +1,4 @@
 {
   "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
-  "buildCommand": "./node_modules/.bin/ng build"
+  "buildCommand": "cd ../.. && pnpm --filter @northstar/dashboard-angular... build"
 }
