@@ -42,7 +42,12 @@ export function useCustomersViewModel(initialData: Paginated<Customer>) {
   const customers = useQuery({
     queryKey: ["customers", query] as const,
     queryFn: () => clientContainer.listCustomers.execute(query),
-    initialData: pageNumber === 1 && !debouncedSearch && !status ? initialData : undefined,
+    // The server page fetched the DEFAULT query (mrr/desc, page 1, no
+    // filters) — initialData only applies to that exact shape.
+    initialData:
+      pageNumber === 1 && !debouncedSearch && !status && sort === "mrr" && order === "desc"
+        ? initialData
+        : undefined,
   });
 
   function handleSearchChange(value: string): void {

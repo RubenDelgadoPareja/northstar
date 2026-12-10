@@ -44,9 +44,9 @@ test.describe("customers", () => {
     await page.goto("/customers");
 
     await page.getByRole("link", { name: "New customer" }).click();
-    // Wait for the route before filling: a SPA click resolves before the
-    // new page mounts, and the old page has other "Company"-labelled bits.
+    // Same URL-vs-DOM commit race as the delete flow — wait for the mount.
     await expect(page).toHaveURL(/\/customers\/new$/);
+    await expect(page.getByRole("heading", { name: "New customer" })).toBeVisible();
     await page.getByLabel("Company", { exact: true }).fill(company);
     await page.getByLabel("Contact name", { exact: true }).fill("Test Runner");
     await page.getByLabel("Email", { exact: true }).fill("runner@playwright.coffee");
@@ -67,12 +67,19 @@ test.describe("customers", () => {
     await page.goto("/customers");
 
     await page.getByRole("link", { name: "New customer" }).click();
+    // The App Router commits the URL before committing the DOM — wait for
+    // the new page to actually mount, or the old list's filter select is
+    // still around and "Status" resolves to two elements.
     await expect(page).toHaveURL(/\/customers\/new$/);
+    await expect(page.getByRole("heading", { name: "New customer" })).toBeVisible();
     await page.getByLabel("Company", { exact: true }).fill(company);
     await page.getByLabel("Contact name", { exact: true }).fill("To Be Removed");
     await page.getByLabel("Email", { exact: true }).fill("remove@playwright.coffee");
     await page.getByLabel("Country", { exact: true }).fill("US");
-    await page.getByLabel("Status", { exact: true }).selectOption("active");
+    // Next 16's router cache keeps the previous page's DOM around (hidden)
+    // for instant back-navigation, so the list's filter select also matches
+    // the "Status" label — target the form field's unique id instead.
+    await page.locator("#status").selectOption("active");
     await page.getByLabel("MRR (USD)").fill("500");
     await page.getByRole("button", { name: "Create customer" }).click();
     await expect(page.getByRole("heading", { name: company })).toBeVisible();
