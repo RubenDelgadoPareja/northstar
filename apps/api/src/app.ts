@@ -45,3 +45,7 @@ export function createApp(db = createDb()): Hono<AppEnv> {
 
   return app;
 }
+
+// Vercel's Hono preset picks this file as its entrypoint and serves `/` from
+// it, so it needs a default export. Every other path goes to api/index.mjs.
+export default createApp();
