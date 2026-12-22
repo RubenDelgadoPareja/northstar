@@ -1,4 +1,11 @@
 {
   "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
-  "buildCommand": "cd ../.. && pnpm --filter @northstar/dashboard-angular... build"
+  "buildCommand": "cd ../.. && pnpm --filter @northstar/dashboard-angular... build",
+  "outputDirectory": "dist/dashboard-angular/browser",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }

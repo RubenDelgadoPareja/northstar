@@ -62,7 +62,8 @@ pnpm test           # unit tests across the workspace
 pnpm lint && pnpm typecheck && pnpm build
 ```
 
-Requires Node ≥ 22 and pnpm ≥ 10.
+Requires pnpm ≥ 10 and a Node version the Angular CLI accepts: 22.22.3+,
+24.15.0+ or 26+ (`nvm install` picks the one in `.nvmrc`).
 
 ## Why these choices
 
