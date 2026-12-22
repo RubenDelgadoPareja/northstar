@@ -49,8 +49,9 @@ Note the final URL — Vercel appends a suffix if the name is taken.
 | Framework | Astro (auto) |
 | Environment | _none_ |
 
-Desired project name: `rubendelgado` → `rubendelgado.vercel.app` (if taken,
-pick the closest and update the README + repo description afterwards).
+Vercel project: `site`, served at <https://northstar-rubendelgado.vercel.app>. `rubendelgado.vercel.app` is a
+separate portfolio, not this repo. The project's other `*.vercel.app` URLs sit
+behind Vercel login (Deployment Protection).
 
 ## 6. After the five deploys
 

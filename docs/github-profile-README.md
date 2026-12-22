@@ -30,7 +30,7 @@ against a single API and one Clean Architecture.
 | **Site** | Astro · Content Collections |
 
 🔗 [Explore the repo](https://github.com/RubenDelgadoPareja/northstar) ·
-[Live comparison writeup](https://rubendelgado-ruben051199-8386s-projects.vercel.app/comparison)
+[Live comparison writeup](https://northstar-rubendelgado.vercel.app/comparison)
 
 ## 🛠️ Daily drivers
 
@@ -39,8 +39,8 @@ TypeScript · React · Angular · Next.js · Astro · Tailwind · Playwright · 
 ## 📫 Reach me
 
 - GitHub: you're already here
-- LinkedIn: _add link_
-- Email: _add address_
+- LinkedIn: https://linkedin.com/in/ruben-delgado-pareja
+- Email: ruben051199@gmail.com
 
 ---
 

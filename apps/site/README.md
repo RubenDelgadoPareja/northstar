@@ -6,8 +6,8 @@ Static, fast, and sharing the same design tokens as the three dashboards.
 
 ## What's in here
 
-- `/` — the thesis, the three demo cards, how the repo is built, about (TODO
-  placeholders) and contact.
+- `/` — the thesis, the three demo cards, how the repo is built, about
+  and contact.
 - `/comparison` — the matrix (server state, forms, composition roots,
   guards, bundles, testing) with real code from all three apps, plus
   "what I'd choose, and when".

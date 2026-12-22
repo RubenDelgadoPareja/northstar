@@ -10,6 +10,11 @@ you"** — so the same product is implemented with each framework's idiomatic
 state management, routing, forms and guards, and the comparison is written
 down in the [writeups](#roadmap) rather than left to vibes.
 
+**Live:** [site and comparison](https://northstar-rubendelgado.vercel.app) ·
+[React](https://northstar-react-ruben051199-8386s-projects.vercel.app) ·
+[Angular](https://northstar-angular-ruben051199-8386s-projects.vercel.app) ·
+[Next.js](https://northstar-next-ruben051199-8386s-projects.vercel.app)
+
 ## Status
 
 | Phase | Scope                                                            | State   |
@@ -19,7 +24,7 @@ down in the [writeups](#roadmap) rather than left to vibes.
 | 3     | Angular 22 SPA (signals, zoneless, Signal Forms)                 | ✅ done |
 | 4     | Next.js 16 (App Router, RSC, PPR, `proxy.ts` guard)              | ✅ done |
 | 5     | Astro site + comparative writeups + a11y/perf budgets            | ✅ done |
-| 6     | Vercel deploy, GitHub profile polish, launch                     | ⏳      |
+| 6     | Vercel deploy, GitHub profile polish, launch                     | ✅ done |
 
 All three dashboards follow the same Clean Architecture — see
 `docs/adr/0004-clean-architecture-layers.md` and the site's

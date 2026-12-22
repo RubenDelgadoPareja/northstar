@@ -95,33 +95,52 @@ const totalE2eTests = demos.reduce((sum, app) => sum + app.metrics.e2eTests, 0);
   <section id="about" class="mt-16 scroll-mt-20 space-y-4">
     <h2 class="text-2xl font-semibold tracking-tight">About me</h2>
     <div class="space-y-3 text-text-muted">
-      <!-- TODO: replace this placeholder bio with your real background. -->
       <p>
-        I'm Ruben Delgado, a frontend engineer who cares about the parts users
-        can't see: contracts that can't drift, tests that run before opinions,
-        and architectures that survive a framework migration.
+        I'm Ruben Delgado, a frontend engineer based in Granada, Spain, with 3+
+        years shipping production features for El Corte Inglés and US
+        enterprise clients. Computer Science graduate from Universidad de
+        Granada (2024).
       </p>
-      <!-- TODO: add your real experience highlights here (2–4 bullets). -->
       <ul class="list-inside list-disc space-y-1 text-sm">
-        <li>Years shipping production UIs across React and Angular teams.</li>
-        <li>Comfortable owning the whole path: API contract to paint.</li>
-        <li>Accessibility as a gate, not a wish.</li>
+        <li>
+          Software Engineer at Nazaríes Intelligenia since July 2022, working
+          mainly with React and TypeScript.
+        </li>
+        <li>
+          Built the customer-facing booking platform for El Corte Inglés:
+          interactive seat selection with real-time availability, covered by
+          integration tests on the critical purchase paths.
+        </li>
+        <li>
+          Owned the scheduling module of a US spa chain's ERP end to end:
+          interactive calendar, employee assignment and real-time updates over
+          WebSockets.
+        </li>
+        <li>
+          Applied Clean and Hexagonal Architecture across projects to keep
+          business logic decoupled from UI frameworks.
+        </li>
       </ul>
     </div>
     <div class="flex flex-wrap gap-3 pt-2">
-      <!-- TODO: confirm these links/contacts before launch. -->
       <a
         href="https://github.com/RubenDelgadoPareja"
         class="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-surface-muted"
       >
         GitHub
       </a>
-      <span class="rounded-md border border-border px-4 py-2 text-sm font-medium text-text-muted">
-        LinkedIn — add link
-      </span>
-      <span class="rounded-md border border-border px-4 py-2 text-sm font-medium text-text-muted">
-        Email — add address
-      </span>
+      <a
+        href="https://linkedin.com/in/ruben-delgado-pareja"
+        class="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-surface-muted"
+      >
+        LinkedIn
+      </a>
+      <a
+        href="mailto:ruben051199@gmail.com"
+        class="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-surface-muted"
+      >
+        Email
+      </a>
     </div>
   </section>
 </BaseLayout>
